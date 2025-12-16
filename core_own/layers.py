@@ -1,19 +1,13 @@
-import sys, os
-
-sys.path.append(os.path.abspath(".."))
-
 import numpy as np
 
 from tensor import Tensor
 from activations import ReLU, Sigmoid
 
-# Constants for weight initialization
-XAVIER_SCALE_FACTOR = 1.0  # Xavier/Glorot initialization uses sqrt(1/fan_in)
-HE_SCALE_FACTOR = 2.0  # He initialization uses sqrt(2/fan_in) for ReLU
+XAVIER_SCALE_FACTOR = 1.0
+HE_SCALE_FACTOR = 2.0
 
-# Constants for dropout
-DROPOUT_MIN_PROB = 0.0  # Minimum dropout probability (no dropout)
-DROPOUT_MAX_PROB = 1.0  # Maximum dropout probability (drop everything)
+DROPOUT_MIN_PROB = 0.0
+DROPOUT_MAX_PROB = 1.0
 
 
 class Layer:

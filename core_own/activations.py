@@ -1,5 +1,4 @@
 import numpy as np
-from core.activations import TOLERANCE
 from tensor import Tensor
 
 from typing import Optional
