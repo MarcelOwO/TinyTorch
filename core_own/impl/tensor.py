@@ -6,7 +6,9 @@ MB_TO_BYTES = 1024 * 1024
 
 
 class Tensor:
+
     def __init__(self, data, requires_grad=False):
+
         self.data = np.array(data, dtype=np.float32)
         self.shape = self.data.shape
         self.size = self.data.size
@@ -15,42 +17,50 @@ class Tensor:
         self.grad = None
 
     def __repr__(self):
+
         grad_info = (
             f", requires_grad={self.requires_grad}" if self.requires_grad else ""
         )
         return f"Tensor(data={self.data}, shape={self.shape}{grad_info})"
 
     def __str__(self):
+
         return f"Tensor({self.data})"
 
     def numpy(self):
+
         return self.data
 
     def __add__(self, other):
+
         if isinstance(other, Tensor):
             return Tensor(self.data + other.data)
         else:
             return Tensor(self.data + other)
 
     def __sub__(self, other):
+
         if isinstance(other, Tensor):
             return Tensor(self.data - other.data)
         else:
             return Tensor(self.data - other)
 
     def __mul__(self, other):
+
         if isinstance(other, Tensor):
             return Tensor(self.data * other.data)
         else:
             return Tensor(self.data * other)
 
     def __truediv__(self, other):
+
         if isinstance(other, Tensor):
             return Tensor(self.data / other.data)
         else:
             return Tensor(self.data / other)
 
     def matmul(self, other):
+
         if not isinstance(other, Tensor):
             raise TypeError(
                 f"Expected Tensor for matrix multiplication, got {type(other)}"
@@ -69,6 +79,7 @@ class Tensor:
         return Tensor(result_data)
 
     def __getitem__(self, key):
+
         result_data = self.data[key]
         if not isinstance(result_data, np.ndarray):
             result_data = np.array(result_data)
@@ -80,6 +91,7 @@ class Tensor:
             new_shape = tuple(shape[0])
         else:
             new_shape = shape
+
         if -1 in new_shape:
             if new_shape.count(-1) > 1:
                 raise ValueError("Can only specify one unknown dimension with -1")
@@ -88,19 +100,26 @@ class Tensor:
             for i, dim in enumerate(new_shape):
                 if i != unknown_idx:
                     known_size *= dim
+
             unknown_dim = self.size // known_size
             new_shape = list(new_shape)
             new_shape[unknown_idx] = unknown_dim
             new_shape = tuple(new_shape)
-        if np.prod(new_shape) != self.size:
+
+        requested_size = np.prod(new_shape)
+
+        if requested_size != self.size:
             raise ValueError(
+                f"Total elements must match: {self.size} ≠ {requested_size}. "
                 f"Cannot reshape tensor of size {self.size} to shape {new_shape}"
             )
+
         reshaped_data = np.reshape(self.data, new_shape)
         result = Tensor(reshaped_data, requires_grad=self.requires_grad)
         return result
 
     def transpose(self, dim0=None, dim1=None):
+
         if dim0 is None and dim1 is None:
             if len(self.shape) < 2:
                 return Tensor(self.data.copy())
@@ -118,16 +137,20 @@ class Tensor:
         return result
 
     def sum(self, axis=None, keepdims=False):
+
         result = np.sum(self.data, axis=axis, keepdims=keepdims)
         return Tensor(result)
 
     def mean(self, axis=None, keepdims=False):
+
         result = np.mean(self.data, axis=axis, keepdims=keepdims)
         return Tensor(result)
 
     def max(self, axis=None, keepdims=False):
+
         result = np.max(self.data, axis=axis, keepdims=keepdims)
         return Tensor(result)
 
     def backward(self):
+
         pass
