@@ -152,5 +152,4 @@ class Tensor:
         return Tensor(result)
 
     def backward(self):
-
         pass

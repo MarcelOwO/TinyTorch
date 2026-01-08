@@ -1,12 +1,7 @@
 import numpy as np
 
 from core_own.impl.tensor import Tensor
-from core_own.impl.activations import Sigmoid
-from core_own.impl.activations import ReLU
-from core_own.impl.activations import Tanh
-from core_own.impl.activations import Softmax
-from core_own.impl.activations import GELU
-
+from core_own.impl.activations import Sigmoid, ReLU, Tanh, Softmax, GELU
 
 TOLERANCE = 1e-10  # Small tolerance for floating-point comparisons in tests
 
